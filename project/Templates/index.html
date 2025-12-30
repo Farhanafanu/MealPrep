@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Prep Planner</title>
+
+    <style>
+        /* Page Basics */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            /* Main Background Image */
+            background: url("https://images.unsplash.com/photo-1490818387583-1baba5e638af?q=80&w=2000&auto=format&fit=crop") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(106, 90, 205, 0.95); 
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav h2 { margin: 0; font-size: 22px; }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover { color: #ffd6d6; }
+
+        /* FORM CARD */
+        form {
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(5px);
+            width: 40%;
+            min-width: 320px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        section h2 {
+            color: #2c3e50;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        /* BUTTONS */
+        form button {
+            background: #27ae60; 
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        form button:hover { background: #219150; }
+
+        /* SECOND IMAGE SECTION (Banner) */
+        .list-header-banner {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .list-header-banner h1 {
+            color: white;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+
+        /* MEAL GRID - UPDATED FOR 4 ITEMS PER LINE */
+        .meal-container {
+            display: grid;
+            /* Changed minmax to allow 4 items on desktop screens */
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .meal-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 5px solid slateblue;
+        }
+        .meal-card:hover { transform: translateY(-5px); }
+        
+        .meal-type {
+            background: #8e44ad;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .meal-card h3 { margin: 10px 0; font-size: 1.1rem; }
+
+        .edit-btn { background: #27ae60; }
+        .delete-btn { background: #e74c3c; margin-left: 5px; }
+        .edit-btn, .delete-btn {
+            border: none;
+            padding: 6px 12px;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(106, 90, 205, 0.95);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🍽 Meal Prep Planner</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#add">Add Meal</a>
+        <a href="#meals">View Meals</a>
+    </div>
+</nav>
+
+<section id="add">
+    <h2>Plan Your Next Meal</h2>
+    <form id="mealForm">
+        <input type="hidden" id="meal_id" />
+        <input type="text" id="title" placeholder="What are you cooking?" required />
+        <select id="meal_type" required>
+            <option value="">Select meal type</option>
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Snacks</option>
+            <option>Dinner</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit">Save to Schedule</button>
+    </form>
+</section>
+
+<div class="list-header-banner" id="meals">
+    <h1>📋 Your Meal List</h1>
+</div>
+
+<section>
+    <div id="mealList" class="meal-container">
+        <div class="meal-card">
+            <span class="meal-type">Example</span>
+            <h3>Grilled Salmon</h3>
+            <p><strong>Date:</strong> 2025-01-01</p>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+        <div class="meal-card">
+            <span class="meal-type">Example</span>
+            <h3>Chicken Pasta</h3>
+            <p><strong>Date:</strong> 2025-01-02</p>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+        <div class="meal-card">
+            <span class="meal-type">Example</span>
+            <h3>Fruit Bowl</h3>
+            <p><strong>Date:</strong> 2025-01-03</p>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+        <div class="meal-card">
+            <span class="meal-type">Example</span>
+            <h3>Veggie Stirfry</h3>
+            <p><strong>Date:</strong> 2025-01-04</p>
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+    </div>
+</section>
+
+<footer>Made with ❤️ | Meal Prep Planner 2025</footer>
+
+<script>
+function loadMeals(){
+    fetch("http://127.0.0.1:8000/api/meals/")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("mealList");
+        container.innerHTML = "";
+
+        data.forEach(meal => {
+            const card = document.createElement("div");
+            card.className = "meal-card";
+            card.innerHTML = `
+                <span class="meal-type">${meal.meal_type}</span>
+                <h3>${meal.title}</h3>
+                <p><strong>Date:</strong> ${meal.date}</p>
+                <button class="edit-btn"
+                    data-id="${meal.id}"
+                    data-title="${meal.title}"
+                    data-type="${meal.meal_type}"
+                    data-date="${meal.date}"
+                    onclick="editMeal(this)">Edit</button>
+                <button class="delete-btn" onclick="deleteMeal(${meal.id})">Delete</button>
+            `;
+            container.appendChild(card);
+        });
+    })
+    .catch(err => console.log("Waiting for Django server..."));
+}
+
+document.getElementById("mealForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const mealId = document.getElementById("meal_id").value;
+    const url = mealId 
+      ? `http://127.0.0.1:8000/api/meals/${mealId}/`
+      : "http://127.0.0.1:8000/api/meals/";
+    const method = mealId ? "PUT" : "POST";
+
+    const mealData = {
+        title: document.getElementById("title").value,
+        meal_type: document.getElementById("meal_type").value,
+        date: document.getElementById("date").value
+    };
+
+    fetch(url,{
+        method: method,
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify(mealData)
+    })
+    .then(() => {
+        alert(mealId ? "Meal Updated!" : "Meal Added!");
+        document.getElementById("mealForm").reset();
+        document.getElementById("meal_id").value = "";
+        loadMeals();
+    });
+});
+
+function editMeal(btn){
+    document.getElementById("meal_id").value = btn.dataset.id;
+    document.getElementById("title").value = btn.dataset.title;
+    document.getElementById("meal_type").value = btn.dataset.type;
+    document.getElementById("date").value = btn.dataset.date;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteMeal(id){
+    if(confirm("Delete this meal?")){
+        fetch(`http://127.0.0.1:8000/api/meals/${id}/`, { method:"DELETE" })
+        .then(() => loadMeals());
+    }
+}
+
+loadMeals();
+</script>
+
+</body>
+</html>
